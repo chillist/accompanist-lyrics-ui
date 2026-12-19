@@ -411,7 +411,8 @@ fun KaraokeLineText(
     showPhonetic: Boolean = true,
     precalculatedLayouts: List<SyllableLayout>? = null,
     isDuoView: Boolean = false,
-    textMeasurer: TextMeasurer = rememberTextMeasurer()
+    textMeasurer: TextMeasurer = rememberTextMeasurer(),
+    lineSpacingScale: Float = 1f
 ) {
     val isLineRtl = remember(line.syllables) { line.syllables.any { it.content.isRtl() } }
 
@@ -493,7 +494,8 @@ fun KaraokeLineText(
                         showDebugRectangles = showDebugRectangles,
                         showTranslation = showTranslation,
                         showPhonetic = showPhonetic,
-                        textMeasurer = textMeasurer
+                        textMeasurer = textMeasurer,
+                        lineSpacingScale = lineSpacingScale
                     )
                 }
             }
@@ -502,7 +504,7 @@ fun KaraokeLineText(
 
     Column(
         modifier = modifier.fillMaxWidth().padding(
-            vertical = 8.dp,
+            vertical = 8.dp * lineSpacingScale,
             horizontal = if (line is KaraokeLine.AccompanimentKaraokeLine) 0.dp else 16.dp
         ),
         verticalArrangement = Arrangement.spacedBy(2.dp),

@@ -465,7 +465,8 @@ fun KaraokeLyricsView(
     blurDelta: Float = 3f,
     topFadeLength: Dp = 20.dp,
     bottomFadeLength: Dp = 100.dp,
-    showDebugRectangles: Boolean = false
+    showDebugRectangles: Boolean = false,
+    lineSpacingScale: Float = 1f
 ) {
     val density = LocalDensity.current
     val stableNormalTextStyle = remember(normalLineTextStyle) { normalLineTextStyle }
@@ -661,6 +662,7 @@ fun KaraokeLyricsView(
         stableOffsetPx,
         keepAliveZonePx,
         layoutCache.size,
+        lineSpacingScale,
         isManualScrolling
     ) {
         val firstIndex = lyricsFocusState.firstIndex
@@ -945,7 +947,8 @@ fun KaraokeLyricsView(
                                                 showDebugRectangles = showDebugRectangles,
                                                 showTranslation = showTranslation,
                                                 showPhonetic = showPhonetic,
-                                                precalculatedLayouts = layoutCache[index]
+                                                precalculatedLayouts = layoutCache[index],
+                                                lineSpacingScale = lineSpacingScale
                                             )
                                         }
                                     }
@@ -971,6 +974,7 @@ fun KaraokeLyricsView(
                                             textStyle = stableNormalTextStyle.copy(lineHeight = 1.2.em),
                                             textColor = textColor,
                                             showTranslation = showTranslation,
+                                            lineSpacingScale = lineSpacingScale,
                                         )
                                     }
                                 }
