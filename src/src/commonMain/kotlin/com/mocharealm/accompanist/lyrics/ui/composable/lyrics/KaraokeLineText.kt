@@ -575,19 +575,24 @@ fun KaraokeLineText(
             val lineHeight = remember(textStyle) {
                 textMeasurer.measure("M", textStyle).size.height.toFloat()
             }
+            val fontSizePx = with(density) {
+                if (textStyle.fontSize.isSp) textStyle.fontSize.toPx() else lineHeight
+            }
+            // Change only the leading between wrapped rows, keeping glyph and phonetic sizes intact.
+            val lineSpacingAdjustment = (lineHeight - fontSizePx).coerceAtLeast(0f) * (lineSpacingScale - 1f)
 
             val phoneticHeight = remember(phoneticTextStyle) {
                 textMeasurer.measure("M", phoneticTextStyle).size.height.toFloat()
             }
 
             val finalLineLayouts = remember(
-                wrappedLines, availableWidthPx, lineHeight, isLineRtl, isRightAligned, showPhonetic
+                wrappedLines, availableWidthPx, lineHeight, lineSpacingAdjustment, isLineRtl, isRightAligned, showPhonetic
             ) {
                 calculateStaticLineLayout(
                     wrappedLines = wrappedLines,
                     isLineRightAligned = isRightAligned,
                     canvasWidth = availableWidthPx,
-                    lineHeight = lineHeight,
+                    lineHeight = lineHeight + lineSpacingAdjustment,
                     phoneticHeight = if (showPhonetic) phoneticHeight else 0f,
                     isRtl = isLineRtl
                 )
@@ -605,8 +610,8 @@ fun KaraokeLineText(
                 showPhonetic && initialLayouts.any { it.phoneticLayoutResult != null }
             }
 
-            val totalHeight = remember(wrappedLines, lineHeight, hasPhonetics, phoneticHeight) {
-                var height = lineHeight * wrappedLines.size
+            val totalHeight = remember(wrappedLines, lineHeight, lineSpacingAdjustment, hasPhonetics, phoneticHeight) {
+                var height = lineHeight * wrappedLines.size + lineSpacingAdjustment * (wrappedLines.size - 1).coerceAtLeast(0)
                 if (hasPhonetics) {
                     height += phoneticHeight * wrappedLines.size
                 }
